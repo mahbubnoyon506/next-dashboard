@@ -13,10 +13,13 @@ export function useFetch<T>(url: string) {
     async function fetchData() {
       try {
         setLoading(true);
+        setError(null); // reset error when URL changes
+        setData(null); // reset data
+
         const res = await fetch(url);
 
         if (!res.ok) {
-          throw new Error(`Error: ${res.status}`);
+          throw new Error(`HTTP ${res.status} - ${res.statusText}`);
         }
 
         const json = await res.json();
@@ -29,6 +32,7 @@ export function useFetch<T>(url: string) {
     }
 
     fetchData();
+
     return () => {
       isMounted = false;
     };
