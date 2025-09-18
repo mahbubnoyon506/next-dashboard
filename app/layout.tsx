@@ -15,7 +15,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-gray-50 text-gray-900 flex">
+      <body className="min-h-screen bg-[#282828] text-white flex">
         {/* Sidebar */}
         <Sidebar />
 

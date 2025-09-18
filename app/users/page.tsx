@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useFetch } from "../hooks/useFetch";
 import Modal from "../components/Modal";
+import Loading from "../components/Loading";
 
 interface User {
   id: number;
@@ -23,7 +24,7 @@ export default function UsersPage() {
 
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
 
-  if (loading) return <p className="text-gray-600">Loading users...</p>;
+  if (loading) return <Loading />;
   if (error)
     return <p className="text-red-500">Failed to load users: {error}</p>;
 
@@ -31,25 +32,25 @@ export default function UsersPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Users</h1>
 
-      <div className="overflow-x-auto bg-white rounded-xl shadow">
+      <div className="overflow-x-auto bg-[#3C3C3C] rounded-xl shadow">
         <table className="w-full border-collapse">
-          <thead className="bg-gray-100">
+          <thead className="bg-[#1F2020]">
             <tr>
-              <th className="text-left px-4 py-2">Name</th>
-              <th className="text-left px-4 py-2">Email</th>
-              <th className="text-left px-4 py-2">Company</th>
+              <th className="text-left px-4 py-4">Name</th>
+              <th className="text-left px-4 py-4">Email</th>
+              <th className="text-left px-4 py-4">Company</th>
             </tr>
           </thead>
           <tbody>
             {users?.map((user) => (
               <tr
                 key={user.id}
-                className="border-t hover:bg-gray-50 cursor-pointer"
+                className="border-t hover:bg-[#1F2020] cursor-pointer"
                 onClick={() => setSelectedUser(user)}
               >
-                <td className="px-4 py-2">{user.name}</td>
-                <td className="px-4 py-2">{user.email}</td>
-                <td className="px-4 py-2">{user.company.name}</td>
+                <td className="px-4 py-3">{user.name}</td>
+                <td className="px-4 py-3">{user.email}</td>
+                <td className="px-4 py-3">{user.company.name}</td>
               </tr>
             ))}
           </tbody>

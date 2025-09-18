@@ -6,6 +6,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { useFetch } from "../hooks/useFetch";
 import Card from "../components/Card";
+import Loading from "../components/Loading";
+import { INVALID_POSTS_GET_API, POSTS_GET_API } from "../lib/api";
 
 interface Post {
   id: number;
@@ -21,9 +23,7 @@ export default function PostsPage() {
     loading,
     error,
   } = useFetch<Post[]>(
-    useInvalidEndpoint
-      ? "https://jsonplaceholder.typicode.com/invalid-posts"
-      : "https://jsonplaceholder.typicode.com/posts"
+    useInvalidEndpoint ? INVALID_POSTS_GET_API : POSTS_GET_API
   );
 
   return (
@@ -33,14 +33,16 @@ export default function PostsPage() {
 
         <button
           onClick={() => setUseInvalidEndpoint((prev) => !prev)}
-          className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition"
+          className={`px-4 py-2 ${
+            useInvalidEndpoint ? "bg-[#229142]" : "bg-red-500"
+          }  text-white rounded-lg hover:bg transition`}
         >
           {useInvalidEndpoint ? "Fetch Valid Posts" : "Simulate Error"}
         </button>
       </div>
 
       {/* Status messages */}
-      {loading && <p className="text-gray-600">Loading posts...</p>}
+      {loading && <Loading />}
       {error && !loading && (
         <p className="text-red-500">❌ Failed to load posts: {error}</p>
       )}
@@ -69,9 +71,7 @@ export default function PostsPage() {
             >
               <Link href={`/posts/${post.id}`}>
                 <Card title={post.title}>
-                  <p className="text-gray-600 text-sm line-clamp-3">
-                    {post.body}
-                  </p>
+                  <p className="text-sm line-clamp-3">{post.body}</p>
                 </Card>
               </Link>
             </motion.div>

@@ -13,8 +13,8 @@ export function useFetch<T>(url: string) {
     async function fetchData() {
       try {
         setLoading(true);
-        setError(null); // reset error when URL changes
-        setData(null); // reset data
+        setError(null);
+        setData(null);
 
         const res = await fetch(url);
 

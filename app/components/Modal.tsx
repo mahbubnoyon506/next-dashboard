@@ -27,7 +27,6 @@ export default function Modal({ isOpen, onClose, children }: ModalProps) {
             exit={{ scale: 0.8, opacity: 0 }}
             transition={{ type: "spring", stiffness: 200, damping: 20 }}
           >
-            {/* Close button */}
             <button
               onClick={onClose}
               className="absolute top-3 right-3 text-gray-500 hover:text-gray-700"

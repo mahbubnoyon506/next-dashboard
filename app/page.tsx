@@ -14,7 +14,7 @@ export default function HomePage() {
       {/* Welcome Section */}
       <section>
         <h1 className="text-2xl font-bold mb-2">Welcome to the Dashboard 👋</h1>
-        <p className="text-gray-600">Here’s a quick overview of your data.</p>
+        <p className="">Here’s a quick overview of all data.</p>
       </section>
 
       {/* Stats Section with Animation */}
@@ -33,15 +33,15 @@ export default function HomePage() {
         {stats.map((stat, i) => (
           <motion.div
             key={i}
-            className="bg-white rounded-xl shadow p-6 flex flex-col items-center"
+            className="bg-[#3C3C3C] rounded-xl shadow p-6 flex flex-col items-center"
             variants={{
               hidden: { opacity: 0, y: 30 },
               visible: { opacity: 1, y: 0 },
             }}
             transition={{ duration: 0.4 }}
           >
-            <span className="text-3xl font-bold">{stat.value}</span>
-            <span className="text-gray-500">{stat.title}</span>
+            <span className="text-3xl  font-bold">{stat.value}</span>
+            <span className="">{stat.title}</span>
           </motion.div>
         ))}
       </motion.section>

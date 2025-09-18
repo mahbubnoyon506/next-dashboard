@@ -11,12 +11,12 @@ export default function Sidebar() {
   return (
     <motion.aside
       animate={{ width: isOpen ? 200 : 60 }}
-      className="h-screen bg-gray-900 text-white flex flex-col"
+      className="min-h-screen bg-gray-900 text-white flex flex-col"
     >
       {/* Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="p-4 focus:outline-none"
+        className="hidden md:block p-4 focus:outline-none"
       >
         {isOpen ? <X /> : <Menu />}
       </button>
