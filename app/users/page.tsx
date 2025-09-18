@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useFetch } from "../hooks/useFetch";
+import Modal from "../components/Modal";
 
 interface User {
   id: number;
@@ -10,6 +11,7 @@ interface User {
   company: { name: string };
   phone: string;
   website: string;
+  address: { city: string; street: string };
 }
 
 export default function UsersPage() {
@@ -54,16 +56,24 @@ export default function UsersPage() {
         </table>
       </div>
 
-      {/* Placeholder for modal (we'll build next) */}
-      {selectedUser && (
-        <div className="mt-4 text-sm text-gray-600">
-          <p>Selected User: {selectedUser.name}</p>
-          <p>Email: {selectedUser.email}</p>
-          <p>Phone: {selectedUser.phone}</p>
-          <p>Website: {selectedUser.website}</p>
-          <p>Company: {selectedUser.company.name}</p>
-        </div>
-      )}
+      {/* User Details Modal */}
+      <Modal isOpen={!!selectedUser} onClose={() => setSelectedUser(null)}>
+        {selectedUser && (
+          <div className="space-y-2">
+            <h2 className="text-xl font-bold">{selectedUser.name}</h2>
+            <p className="text-gray-600">{selectedUser.email}</p>
+            <p className="text-gray-600">{selectedUser.phone}</p>
+            <p className="text-gray-600">{selectedUser.website}</p>
+            <p className="text-gray-600">
+              Company: {selectedUser.company.name}
+            </p>
+            <p className="text-gray-600">
+              Address: {selectedUser.address.street},{" "}
+              {selectedUser.address.city}
+            </p>
+          </div>
+        )}
+      </Modal>
     </div>
   );
 }
