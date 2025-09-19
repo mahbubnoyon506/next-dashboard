@@ -1,10 +1,16 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+[Live URL](https://nextjs-dashboard-teal-phi-94.vercel.app/)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+#Install Dependencies
+npm install
+#or
+pnpm install
+#or
+yarn install
+
+#run the project
 npm run dev
 # or
 yarn dev
@@ -12,25 +18,43 @@ yarn dev
 pnpm dev
 # or
 bun dev
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+# 🚀 Frontend Dashboard - Developer Test (Zettabyte Technology Inc.)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This project is a **mini dashboard** built as part of the **Frontend Developer Test** for Zettabyte Technology Inc.  
+It demonstrates **Next.js 15 (App Router), TypeScript, Tailwind CSS, Framer Motion, and Auth.js (NextAuth)** usage with reusable components, animations, API fetching, error handling, and authentication.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🎯 Features
 
-To learn more about Next.js, take a look at the following resources:
+- ✅ **Dashboard Home** with animated stats cards
+- ✅ **Posts Page**
+  - Fetch posts from API
+  - Reusable `Card` component
+  - Animated grid with Framer Motion
+  - Single Post details page
+  - **Error demo** button to simulate failed API fetch
+- ✅ **Users Page**
+  - Fetch users from API
+  - Responsive table with Name, Email, Company
+  - Click row → open **animated modal** with details
+- ✅ **Reusable Components**
+  - `Card` → for content display
+  - `Modal` → animated popup for details
+  - `Loading` → animated 3-dot loader
+- ✅ **Custom Hook**
+  - `useFetch` → handles API calls with loading + error states
+- ✅ **Authentication (Bonus)**
+  - Google login via Auth.js (NextAuth)
+  - Protected `/profile` page showing user details
+  - Navbar with Sign In / Sign Out
+- ✅ **Animations**
+  - Collapsible sidebar
+  - Staggered card entry
+  - Modal scale/fade
+  - Loading animation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---

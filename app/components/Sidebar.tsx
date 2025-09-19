@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Menu, X, Home, FileText, Users } from "lucide-react";
 
 export default function Sidebar() {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <motion.aside

@@ -32,7 +32,7 @@ export default function UsersPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Users</h1>
 
-      <div className="overflow-x-auto bg-[#3C3C3C] rounded-xl shadow">
+      <div className="overflow-x-auto max-w-[330px] sm:max-w-full bg-[#3C3C3C] rounded-xl shadow">
         <table className="w-full border-collapse">
           <thead className="bg-[#1F2020]">
             <tr>
