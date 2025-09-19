@@ -35,7 +35,7 @@ export default function PostsPage() {
           onClick={() => setUseInvalidEndpoint((prev) => !prev)}
           className={`px-4 py-2 ${
             useInvalidEndpoint ? "bg-[#229142]" : "bg-red-500"
-          }  text-white rounded-lg hover:bg transition`}
+          }  text-white rounded-md text-sm font-medium cursor-pointer transition`}
         >
           {useInvalidEndpoint ? "Fetch Valid Posts" : "Simulate Error"}
         </button>
@@ -47,10 +47,10 @@ export default function PostsPage() {
         <p className="text-red-500">❌ Failed to load posts: {error}</p>
       )}
 
-      {/* Posts grid */}
+      {/* Posts */}
       {!loading && !error && posts && (
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
           initial="hidden"
           animate="visible"
           variants={{
@@ -68,6 +68,7 @@ export default function PostsPage() {
                 hidden: { opacity: 0, y: 20 },
                 visible: { opacity: 1, y: 0 },
               }}
+              className="h-full"
             >
               <Link href={`/posts/${post.id}`}>
                 <Card title={post.title}>

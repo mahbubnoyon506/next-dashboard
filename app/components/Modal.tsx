@@ -19,7 +19,6 @@ export default function Modal({ isOpen, onClose, children }: ModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          {/* Modal content */}
           <motion.div
             className="bg-white rounded-xl shadow-lg p-6 w-full max-w-md relative"
             initial={{ scale: 0.8, opacity: 0 }}
