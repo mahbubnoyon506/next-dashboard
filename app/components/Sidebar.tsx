@@ -16,7 +16,7 @@ export default function Sidebar() {
       {/* Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="hidden md:block p-4 focus:outline-none"
+        className="hidden md:block p-4 focus:outline-none cursor-pointer"
       >
         {isOpen ? <X /> : <Menu />}
       </button>

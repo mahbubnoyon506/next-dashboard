@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
+import AuthProvider from "./components/AuthProvider";
 
 export const metadata: Metadata = {
   title: "Frontend Dashboard",
@@ -16,14 +17,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen bg-[#282828] text-white flex">
-        {/* Sidebar */}
-        <Sidebar />
-
-        {/* Main Content */}
-        <div className="flex-1 flex flex-col">
-          <Navbar />
-          <main className="flex-1 p-6">{children}</main>
-        </div>
+        <AuthProvider>
+          <Sidebar />
+          <div className="flex-1 flex flex-col">
+            <Navbar />
+            <main className="flex-1 p-6">{children}</main>
+          </div>
+        </AuthProvider>
       </body>
     </html>
   );
